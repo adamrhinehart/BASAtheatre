@@ -230,6 +230,8 @@ const ribbon = () => next ? `<a class="ribbon" href="#home">${playing ? "Now pla
 function home(){
   const groups = {};
   shows.forEach(s => (groups[s.season || ""] ||= []).push(s));
+  const opening = s => { if (s.start) return day(s.start); const y = (s.dates.match(/\d{4}/) || [])[0], m = s.dates.match(/^([A-Za-z]+)\s+(\d+)/); return (m && y) ? new Date(`${m[1]} ${m[2]}, ${y}`) : new Date(0); };
+  Object.values(groups).forEach(list => list.sort((a, b) => opening(a) - opening(b)));
   const order = Object.keys(groups).sort((a,b) => !a ? 1 : !b ? -1 : b.localeCompare(a));
   const feat = shows.filter(s => s.season).slice(0,3);
   view.innerHTML = marquee() + `
