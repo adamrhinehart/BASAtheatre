@@ -178,8 +178,14 @@ button,.btn{font:inherit;min-height:44px}
 .lb-x{position:absolute;top:10px;right:16px;font-size:40px}
 @media(max-width:600px){.lb{grid-template-columns:40px minmax(0,1fr) 40px;padding:16px 0}.lb-nav{font-size:40px}}
 /* team + about */
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.person{background:#134784;border-radius:3px;padding:clamp(22px,2.6vw,32px);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px}
+.person{background:#134784;border-radius:3px;padding:clamp(18px,2vw,24px);box-shadow:0 10px 28px rgba(0,0,0,.18);display:grid;grid-template-columns:clamp(140px,30%,190px) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:start}
+.person .pic{aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:linear-gradient(160deg,#2a6fbe,#0b2f5e);display:grid;place-items:center}
+.person .pic img{width:100%;height:100%;object-fit:cover}
+.person .pic span{font-family:"Bodoni Moda",serif;font-size:48px;color:rgba(255,255,255,.75)}
+.person .txt{padding-top:6px}
+.person .shows b{display:block;font-weight:600;color:#fff;margin-bottom:4px}
+@media(max-width:520px){.person{grid-template-columns:1fr}.person .pic{max-width:220px}}
 .person h3{font-size:26px;margin-bottom:4px}
 .person .role{font-family:"Bodoni Moda",serif;font-style:italic;color:#b9cbe3;margin:0 0 14px}
 .person .bio{font-weight:300;color:#d9e2ee;margin:0 0 16px}
@@ -252,13 +258,15 @@ const featuredPhotos = [];
 // Placeholder stage images shown until real production photos are added.
 const SAMPLES = [1,2,3,4,5,6].map(n => `photos/sample-${n}.jpg`);
 const SAMPLE_CAPS = ["Placeholder image: stage curtain","Placeholder image: spotlights","Placeholder image: lighting rig","Placeholder image: stage lights","Placeholder image: a single spotlight","Placeholder image: marquee lights"];
-// Creative team. Each person's productions are listed automatically from the shows' team credits.
+// Creative team. current:true = Current Creative Team, false = Former. photo: "photos/name.jpg".
+// Each person's productions are listed automatically from the shows' team credits.
 const people = [
-  {name:"Bethany Barnes", role:"Director", bio:""},
-  {name:"Haley Mitchell", role:"Music Director · Fine Arts Department Head", bio:""},
-  {name:"Elizabeth Osborn-Kibbe", role:"Choreographer", bio:""},
-  {name:"Jordan Lumpkin", role:"Director", bio:""},
-  {name:"Sherelle Patisaul", role:"Drama Teacher", bio:""}
+  {name:"Mr. Scott", role:"Theatre Director", current:true, bio:"", photo:""},
+  {name:"Name to come", role:"Theatre Director", current:true, bio:"", photo:""},
+  {name:"Haley Mitchell", role:"Music Director · Choral Director", current:true, bio:"", photo:""},
+  {name:"Bethany Barnes", role:"Founding Director", current:false, bio:"", photo:""},
+  {name:"Sherelle Patisaul", role:"Director", current:false, bio:"", photo:""},
+  {name:"Elizabeth Osborn-Kibbe", role:"Choreographer", current:false, bio:"", photo:""}
 ];
 let LB = [], LBi = 0;
 const gallery = (list, title) => { const k = "g" + Math.random().toString(36).slice(2,7); GAL[k] = list; return `<div class="gallery" data-g="${k}">${list.map((p, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p.src)}" alt="${esc(p.caption || title + " photo")}" loading="lazy"></button>`).join("")}</div>`; };
@@ -402,16 +410,24 @@ lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.cha
 
 function team(){
   const credits = name => shows.filter(s => (s.team || []).some(([, n]) => n === name)).map(s => `<a href="#${esc(s.id)}">${esc(s.title)}</a> (${esc(s.season)})`);
+  const initials = n => /^[A-Z]/.test(n) && !/to come/.test(n) ? n.replace(/^(Mr|Mrs|Ms|Dr)\.\s*/, "").split(/[\s-]+/).map(w => w[0]).join("").slice(0,2) : "";
+  const card = p => { const c = credits(p.name); return `<article class="person">
+    <div class="pic">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<span>${esc(initials(p.name))}</span>`}</div>
+    <div class="txt"><h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p>
+    ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : `<p class="bio pending">Bio coming soon.</p>`}
+    ${c.length ? `<p class="shows"><b>Productions</b>${c.join(" · ")}</p>` : ""}</div>
+  </article>`; };
   view.innerHTML = ribbon() + `
   <section class="hero band"><div class="wrap" style="display:block">
     <h1>Creative Team</h1>
-    <p>The directors, music directors and choreographers who have brought BASA's productions to the stage.</p>
+    <p>The directors, music directors and choreographers who bring BASA's productions to the stage.</p>
   </div></section>
-  <section class="band"><div class="sec"><div class="people">${people.map(p => { const c = credits(p.name); return `<article class="person">
-    <h3>${esc(p.name)}</h3><p class="role">${esc(p.role)}</p>
-    ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : `<p class="bio pending">Bio coming soon.</p>`}
-    ${c.length ? `<p class="shows">${c.join(" · ")}</p>` : ""}
-  </article>`; }).join("")}</div></div></section>`;
+  <section class="band"><div class="sec">
+    <div class="below" style="display:block"><h2>Current Creative Team</h2></div>
+    <div class="people">${people.filter(p => p.current).map(card).join("")}</div>
+    <div class="below" style="display:block;margin-top:clamp(40px,5vw,64px)"><h2>Former Creative Team</h2></div>
+    <div class="people">${people.filter(p => !p.current).map(card).join("")}</div>
+  </div></section>`;
 }
 
 function route(){
