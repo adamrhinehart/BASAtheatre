@@ -129,7 +129,7 @@ button,.btn{font:inherit;min-height:44px}
 .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;opacity:.85;margin-bottom:22px}
 .back:hover{opacity:1;text-decoration:underline}
 .facts h1{font-size:clamp(36px,5vw,56px)}
-.facts .kicker{font-family:"Bodoni Moda",serif;font-style:italic;font-size:20px;opacity:.9;margin-bottom:8px}
+.facts .kicker{font-family:"Bodoni Moda",serif;font-style:italic;font-size:20px;opacity:.9;margin-top:10px}
 .facts dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:26px 0 0;font-size:16px}
 .facts dt{opacity:.7}
 .facts dd{margin:0}
@@ -265,8 +265,8 @@ function show(s){
     <div class="spread">
       ${cover(s)}
       <div class="facts">
-        ${s.sub ? `<div class="kicker">${esc(s.sub)}</div>` : ""}
         <h1>${esc(s.title)}</h1>
+        ${s.sub ? `<div class="kicker">${esc(s.sub)}</div>` : ""}
         <dl>
           <dt>Season</dt><dd>${esc(s.season || "To be confirmed")}</dd>
           <dt>Type</dt><dd>${esc(s.kind)}</dd>
