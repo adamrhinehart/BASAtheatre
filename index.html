@@ -235,11 +235,24 @@ button,.btn{font:inherit;min-height:44px}
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer .fl{display:flex;flex-direction:column;gap:4px}
+footer .fr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+footer .fr a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+footer .fr a:hover{color:#7dc0fc}
+footer .fr .adm{opacity:.55;font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;max-width:1100px}
+.role-c{background:#134784;color:#fff;border-radius:4px;padding:26px 28px}
+.role-c h3{font-family:"Bodoni Moda",Didot,serif;font-weight:500;font-size:22px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid #2a86dc;display:inline-block}
+.role-c p{margin:10px 0 0;line-height:1.55;opacity:.9}
+.role-c ul{margin:10px 0 0;padding-left:18px;line-height:1.6;opacity:.9}
+.role-c .who{margin-top:16px;font-style:italic;opacity:.7}
+.role-c a{color:#7dc0fc}
 </style>
 <footer class="band"><div class="wrap">
-  <span>Barrow Arts &amp; Sciences Academy Theatre · Winder, Georgia</span>
-  <span>A volunteer-built archive of our productions</span>
+  <div class="fl"><span>Barrow Arts &amp; Sciences Academy Theatre · Winder, Georgia</span>
+  <span>A volunteer-built archive of our productions</span></div>
+  <div class="fr"><a href="#contact">Contact &amp; Submissions</a><a href="https://www.instagram.com/basa_drama/" target="_blank" rel="noopener" aria-label="BASA Drama on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@basa_drama</a><a class="adm" href="#admin">Admin</a></div>
 </div></footer>
 
 <script>
@@ -479,11 +492,33 @@ function team(){
   </div></section>`;
 }
 
+function contact(){
+  const role = (t, d, items) => `<article class="role-c"><h3>${t}</h3><p>${d}</p>${items ? `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>` : ""}<p class="who">Contact: to be named</p></article>`;
+  view.innerHTML = ribbon() + `
+  <section class="hero band"><div class="wrap" style="display:block">
+    <h1>Contact &amp; Submissions</h1>
+    <p>Have a question, a correction or something to add to the archive? Here’s who to reach for what.</p>
+  </div></section>
+  <section class="band" style="padding-top:40px"><div class="sec"><div class="roles">
+    ${role("General Questions", "Questions about the theatre program, auditions, classes or upcoming productions.")}
+    ${role("Tickets &amp; Box Office", "Help with ticket purchases, seating and performance-day questions.")}
+    ${role("Archive Submissions &amp; Corrections", "Help us keep the record complete. We welcome:", ["Production photos","Scanned programs and posters","Cast and crew lists","Corrections to names, roles or dates"])}
+    <article class="role-c"><h3>Follow Along</h3><p>Show announcements, cast lists and photos are posted on Instagram.</p><p><a href="https://www.instagram.com/basa_drama/" target="_blank" rel="noopener">@basa_drama on Instagram →</a></p></article>
+  </div></div></section>`;
+}
+function admin(){
+  view.innerHTML = ribbon() + `
+  <section class="hero band"><div class="wrap" style="display:block">
+    <h1>Admin</h1>
+    <p>Tools for updating the archive will live here. Not set up yet.</p>
+  </div></section>`;
+}
+
 function route(){
   const h = location.hash.slice(1);
   const s = shows.find(x => x.id === h);
-  if (s) show(s); else if (h === "about") about(); else if (h === "team") team(); else home();
-  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (h === "about" || h === "team" ? h : "home")));
+  if (s) show(s); else if (h === "about") about(); else if (h === "team") team(); else if (h === "contact") contact(); else if (h === "admin") admin(); else home();
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (h === "about" || h === "team" ? h : (h === "contact" || h === "admin" ? "" : "home"))));
   window.scrollTo(0,0);
 }
 addEventListener("hashchange", route);
