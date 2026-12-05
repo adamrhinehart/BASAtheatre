@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -10 84 76">
+  <defs>
+    <path id="mask" d="M4 10C4 5 10 3 22 3C34 3 40 5 40 10C40 26 33 38 22 41C11 38 4 26 4 10Z"/>
+    <path id="flame" d="M6 12C1 7 7 2 5-6C11-1 13 3 13 7C12-1 18-6 15-16C24-9 28-2 26 5C28 1 32-1 31-9C39-2 42 6 38 12Z"/>
+    <path id="core" d="M12 11C9 6 14 3 13-2C17 2 18 6 18 9C19 4 23 0 21-7C27 0 28 6 25 11Z"/>
+  </defs>
+  <!-- tragedy, behind -->
+  <g transform="translate(0 20) rotate(-16 22 20)">
+    <g transform="translate(44 0) scale(-1 1)"><use href="#flame" fill="#2a9be0"/><use href="#core" fill="#bfe6ff"/></g>
+    <use href="#mask" fill="#ffffff" stroke="#00529c" stroke-width="2.5"/>
+    <path d="M10 19Q14 15 19 18Q15 20 10 19Z M25 18Q30 15 34 19Q29 20 25 18Z" fill="#00529c"/>
+    <path d="M14 33Q22 25 30 33Q22 30 14 33Z" fill="#00529c"/>
+  </g>
+  <!-- comedy, front -->
+  <g transform="translate(28 12) rotate(13 22 20)">
+    <use href="#flame" fill="#2a9be0"/><use href="#core" fill="#bfe6ff"/>
+    <use href="#mask" fill="#ffffff" stroke="#00529c" stroke-width="2.5"/>
+    <path d="M10 18Q14 13 19 18Q14 16 10 18Z M25 18Q30 13 34 18Q30 16 25 18Z" fill="#00529c"/>
+    <path d="M12 25Q22 38 32 25Q22 31 12 25Z" fill="#00529c"/>
+  </g>
+</svg>
