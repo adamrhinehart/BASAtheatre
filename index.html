@@ -210,6 +210,8 @@ const shows = [
 
 // Production photos for the home page strip: {src:"photos/hadestown-1.jpg", show:"hadestown-2026", caption:"Hadestown, 2026"}
 const featuredPhotos = [];
+// Placeholder stage images shown until real production photos are added.
+const SAMPLES = [1,2,3,4,5,6].map(n => `photos/sample-${n}.jpg`);
 // Each show can also take banner:"photos/....jpg" for a big photo behind its page header.
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -258,10 +260,10 @@ function home(){
     <div class="fan">${[feat[1],feat[0],feat[2]].filter(Boolean).map(s=>cover(s,"a",`href="#${esc(s.id)}" aria-label="${esc(s.title)}, ${esc(s.dates)}"`)).join("")}</div>
   </div>
   <div class="wrap" style="display:block">
-    <div class="striphd"><h2>From the stage</h2><span>${featuredPhotos.length ? "Swipe for more" : "Production photos coming soon"}</span></div>
-    <div class="strip">${(featuredPhotos.length ? featuredPhotos : Array(5).fill(null)).map(p => p
+    <div class="striphd"><h2>From the stage</h2><span>${featuredPhotos.length ? "Swipe for more" : "Placeholder images"}</span></div>
+    <div class="strip">${(featuredPhotos.length ? featuredPhotos : Array(6).fill(null)).map((p, i) => p
       ? `<figure class="shot"><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`
-      : `<figure class="shot ph"><figcaption>Photo placeholder</figcaption></figure>`).join("")}</div>
+      : `<figure class="shot"><img src="${SAMPLES[i % SAMPLES.length]}" alt="Placeholder stage image" loading="lazy"></figure>`).join("")}</div>
   </div></section>
   <section class="band"><div class="wrap">
     ${order.map(k => `<div class="season">
@@ -280,7 +282,7 @@ function show(s){
     : `<div class="empty">The cast list for this production hasn't been added yet.</div>`;
   const pics = s.photos.length
     ? `<div class="gallery">${s.photos.map(p => `<img src="${esc(p)}" alt="${esc(s.title)} production photo" loading="lazy">`).join("")}</div>`
-    : `<div class="gallery">${Array(6).fill('<div class="ph">Photo coming soon</div>').join("")}</div>`;
+    : `<div class="gallery">${SAMPLES.map(p => `<img src="${p}" alt="Placeholder stage image" loading="lazy">`).join("")}</div>`;
   view.innerHTML = ribbon() + `
   <section class="hero band${s.banner?" has-photo":""}"${s.banner?` style="background-image:linear-gradient(90deg,rgba(0,35,75,.92),rgba(0,35,75,.55)),url('${esc(s.banner)}')"`:""}><div class="wrap" style="display:block">
     <a class="back" href="#home">← All productions</a>
