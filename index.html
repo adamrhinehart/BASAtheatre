@@ -12,7 +12,7 @@
    PICTURE: fanned program covers on a BASA-blue curtain; every show is its own typeset cover.
    COLOUR+TYPE: school royal blue #00529C curtain, sky-blue stripe, white paper; Bodoni Moda titles, Open Sans text (the school site's face).
    LAYOUT: curtain band with fanned covers, then seasons as shelves of programs; each show opens as a program spread. */
-:root{color-scheme:dark;--bg:#0b1a30;--ink:#eef2f8;--mute:#a9b4c4;--line:#24395a;--curtain:#00529c;--curtain2:#002f63;--sky:#2a9be0;--paper:#11233d}
+:root{color-scheme:dark;--bg:#06274f;--ink:#eef2f8;--mute:#a9b4c4;--line:#1f4677;--curtain:#00529c;--curtain2:#002f63;--sky:#2a9be0;--paper:#0b3363}
 :root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
@@ -29,18 +29,19 @@ button,.btn{font:inherit;min-height:44px}
 
 <style>
 .top{background:var(--curtain);color:#fff}
-.top{position:relative}.top::after{content:"";display:block;height:6px;background:linear-gradient(90deg,#003f7d 0 66%,var(--sky) 66% 84%,#003f7d 84%)}
+.top{position:relative}.top::after{content:"";display:block;height:6px;background:#003f7d}
 .nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
 .mark{display:flex;align-items:center;gap:8px}.mark .masks{height:42px;width:auto;margin-right:4px}.mark b{font-weight:800;font-size:22px;letter-spacing:.02em}.mark i{font-family:"Bodoni Moda",serif;font-size:20px;font-weight:500}
 .nav a{text-decoration:none;font-weight:600;letter-spacing:.01em}
 .nav .links{display:flex;gap:20px;flex-wrap:wrap}
 .nav .links a{font-weight:500;opacity:.85}
-.nav .links a:hover{opacity:1;text-decoration:underline}
+.nav .links a:hover{opacity:1}
+.nav .links a{padding:4px 0;border-bottom:3px solid transparent}.nav .links a.on{opacity:1;border-bottom-color:var(--sky)}
 </style>
 <header class="top">
   <nav class="nav">
     <a class="mark" href="#home" aria-label="BASA Theatre home"><svg class="masks" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-6 -10 84 76"> <defs> <path id="mk-mask" d="M4 10C4 5 10 3 22 3C34 3 40 5 40 10C40 26 33 38 22 41C11 38 4 26 4 10Z"/> <path id="mk-flame" d="M6 12C1 7 7 2 5-6C11-1 13 3 13 7C12-1 18-6 15-16C24-9 28-2 26 5C28 1 32-1 31-9C39-2 42 6 38 12Z"/> <path id="mk-core" d="M12 11C9 6 14 3 13-2C17 2 18 6 18 9C19 4 23 0 21-7C27 0 28 6 25 11Z"/> </defs> <g transform="translate(0 20) rotate(-16 22 20)"> <g transform="translate(44 0) scale(-1 1)"><use href="#mk-flame" fill="#2a9be0"/><use href="#mk-core" fill="#bfe6ff"/></g> <use href="#mk-mask" fill="#ffffff" stroke="#00529c" stroke-width="2.5"/> <path d="M10 19Q14 15 19 18Q15 20 10 19Z M25 18Q30 15 34 19Q29 20 25 18Z" fill="#00529c"/> <path d="M14 33Q22 25 30 33Q22 30 14 33Z" fill="#00529c"/> </g> <g transform="translate(28 12) rotate(13 22 20)"> <use href="#mk-flame" fill="#2a9be0"/><use href="#mk-core" fill="#bfe6ff"/> <use href="#mk-mask" fill="#ffffff" stroke="#00529c" stroke-width="2.5"/> <path d="M10 18Q14 13 19 18Q14 16 10 18Z M25 18Q30 13 34 18Q30 16 25 18Z" fill="#00529c"/> <path d="M12 25Q22 38 32 25Q22 31 12 25Z" fill="#00529c"/> </g> </svg><b>BASA</b><i>Theatre</i></a>
-    <div class="links"><a href="#home">Productions</a><a href="#about">About</a></div>
+    <div class="links"><a href="#home" data-nav="home">Productions</a><a href="#about" data-nav="about">About</a></div>
   </nav>
 </header>
 
@@ -291,6 +292,7 @@ function route(){
   const h = location.hash.slice(1);
   const s = shows.find(x => x.id === h);
   if (s) show(s); else if (h === "about") about(); else home();
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === (h === "about" ? "about" : "home")));
   window.scrollTo(0,0);
 }
 addEventListener("hashchange", route);
