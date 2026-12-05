@@ -168,8 +168,8 @@ button,.btn{font:inherit;min-height:44px}
 .notes{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:12px}
 .notes li{position:relative;padding-left:20px;font-size:17px;font-weight:300;color:#d9e2ee;line-height:1.55}
 .notes li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#2a86dc}
-.facts dt.syn-l{grid-column:1/-1;margin-top:10px;opacity:.7}
-.facts dd.syn{grid-column:1/-1;font-family:"Bodoni Moda",serif;font-style:italic;font-size:19px;line-height:1.45;max-width:36em}
+.facts p.syn{margin:14px 0 0;font-size:16px;font-weight:300;line-height:1.55;opacity:.85;max-width:34em}
+@media(max-width:760px){.facts p.syn{font-size:15px}}
 .seniors{margin:0;color:var(--ink)}.seniors span{display:block;font-family:"Bodoni Moda",serif;font-style:italic;color:var(--mute);margin-bottom:4px}
 .gallery{columns:2;column-gap:12px}
 .extras{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);display:grid;gap:10px}
@@ -262,7 +262,7 @@ footer .fr .adm{opacity:.55;font-size:13px}
 // cast: [["Role","Student name"], ...]   photos: ["photos/file.jpg", ...]
 // start/end (YYYY-MM-DD) power the "Now playing / Coming up" marquee; tickets: link to buy tickets.
 // cast: [["Role","Student name","BASA, 2027"], ["Role","Name","AIM"]]
-// synopsis: one or two short sentences shown above the line
+// synopsis: one or two short sentences shown under the subtitle
 // notes: ["one point", "another point"] (shown as bullets) — a few lines about firsts or milestones   seniors: ["Name", ...] — seniors recognized at the final show
 // credits: [["Book","Name"],["Music & lyrics","Name"]]   team: [["Directed by","Name"],["Student director","Name"]]
 // extras: [{kind:"Article"|"Program", title, source, date, summary:["para"], url}] or a Program with pages:["programs/x-1.jpg",...]
@@ -394,11 +394,11 @@ function show(s){
       <div class="facts">
         <h1>${esc(s.title)}</h1>
         ${s.sub ? `<div class="kicker">${esc(s.sub)}</div>` : ""}
+        ${s.synopsis ? `<p class="syn">${esc(s.synopsis)}</p>` : ""}
         <dl>
           <dt>Performances</dt><dd>${esc(s.dates || "To be confirmed")}${s.est ? " (year estimated)" : ""}</dd>
           ${(s.team&&s.team.length ? s.team : [["Directed by",""]]).map(([r,n]) => `<dt>${esc(r)}</dt><dd>${esc(n || "To be added")}</dd>`).join("")}
           <dt>Venue</dt><dd>${esc(s.venue || "To be confirmed")}</dd>
-          ${s.synopsis ? `<dt class="syn-l">Synopsis</dt><dd class="syn">${esc(s.synopsis)}</dd>` : ""}
           <dt class="rule" aria-hidden="true"></dt>
           <dt>Type</dt><dd>${esc(s.kind)}</dd>
           ${(s.credits||[]).map(([r,n]) => `<dt>${esc(r)}</dt><dd>${esc(n)}</dd>`).join("")}
