@@ -142,7 +142,7 @@ button,.btn{font:inherit;min-height:44px}
 .sec h2{font-size:34px;margin-bottom:16px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
 .cast{list-style:none;padding:0;margin:0}
-.cast li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cast li{display:flex;align-items:baseline;gap:10px;padding:6px 0}
 .cast .who{text-align:right;flex:none;max-width:60%}
 .cast .who small{display:block;font-family:"Bodoni Moda",serif;font-style:italic;font-size:13px;font-weight:400;color:var(--mute);margin-top:2px}
 .sample{font-size:13px;color:var(--mute);margin:0 0 10px}
@@ -150,6 +150,7 @@ button,.btn{font:inherit;min-height:44px}
 .cast .dots{flex:1;border-bottom:1px dotted var(--mute);transform:translateY(-4px)}
 .empty{background:var(--paper);border:1px dashed var(--line);padding:22px;color:var(--mute);font-size:15px}
 .below{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"notes photos" "company photos";grid-template-rows:auto 1fr;gap:clamp(28px,4vw,56px) clamp(32px,5vw,72px);align-items:start}
+.below h2{font-size:26px;display:inline-block;padding-bottom:6px;border-bottom:3px solid #0a5cad;margin-bottom:18px}
 .b-notes{grid-area:notes}.b-photos{grid-area:photos}.b-company{grid-area:company}
 .note{margin:0 0 14px;font-size:17px;font-weight:300;color:#d9e2ee}
 .seniors{margin:0;color:var(--ink)}.seniors span{display:block;font-family:"Bodoni Moda",serif;font-style:italic;color:var(--mute);margin-bottom:4px}
@@ -272,7 +273,7 @@ function home(){
 
 function show(s){
   const cast = s.cast.length
-    ? `${s.castSample ? `<p class="sample">Sample names for layout only — not the real cast.</p>` : ""}<ul class="cast">${s.cast.map(([r,n,c]) => `<li><span class="role">${esc(r)}</span><span class="dots"></span><span class="who">${esc(n)}${c ? `<small>${esc(c)}</small>` : ""}</span></li>`).join("")}</ul>`
+    ? `<ul class="cast">${s.cast.map(([r,n,c]) => `<li><span class="role">${esc(r)}</span><span class="dots"></span><span class="who">${esc(n)}${c ? `<small>${esc(c)}</small>` : ""}</span></li>`).join("")}</ul>`
     : `<div class="empty">The cast list for this production hasn't been added yet.</div>`;
   const pics = s.photos.length
     ? `<div class="gallery">${s.photos.map(p => `<img src="${esc(p)}" alt="${esc(s.title)} production photo" loading="lazy">`).join("")}</div>`
