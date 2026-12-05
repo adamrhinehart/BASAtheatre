@@ -165,8 +165,8 @@ button,.btn{font:inherit;min-height:44px}
 .b-notes .empty,.b-company .empty{background:transparent;border-color:rgba(255,255,255,.12)}
 .note{margin:0 0 14px;font-size:17px;font-weight:300;color:#d9e2ee}
 .seniors{margin:0;color:var(--ink)}.seniors span{display:block;font-family:"Bodoni Moda",serif;font-style:italic;color:var(--mute);margin-bottom:4px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.gallery button{all:unset;cursor:zoom-in;display:block;position:relative;overflow:hidden}
+.gallery{columns:2;column-gap:12px}
+.gallery button{all:unset;cursor:zoom-in;display:block;position:relative;overflow:hidden;margin:0 0 12px;break-inside:avoid;width:100%}
 .gallery button:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
 .gallery button img{transition:transform .35s ease;object-position:50% 30%}.gallery button:hover img{transform:scale(1.04)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(2,10,22,.94);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;padding:24px 8px}
@@ -206,7 +206,7 @@ button,.btn{font:inherit;min-height:44px}
 .stats{display:flex;flex-wrap:wrap;gap:16px 48px;margin:0 0 8px}
 .stats div{font-family:"Bodoni Moda",serif;font-size:44px;line-height:1}.stats span{display:block;font-family:"Open Sans",sans-serif;font-size:14px;color:#b9cbe3;margin-top:6px}
 @media(max-width:760px){.below{grid-template-columns:minmax(0,1fr);grid-template-areas:"notes" "photos" "company";grid-template-rows:auto}}
-.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.gallery img{width:100%;height:auto;display:block}
 .ph{aspect-ratio:3/2;background:var(--paper);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px}
 @media(max-width:760px){.spread{grid-template-columns:1fr}.spread .cover{max-width:220px}.cols{grid-template-columns:1fr}}
 </style>
