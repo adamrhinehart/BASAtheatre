@@ -146,7 +146,12 @@ button,.btn{font:inherit;min-height:44px}
 .cast .role{font-family:"Bodoni Moda",serif;font-style:italic}
 .cast .dots{flex:1;border-bottom:1px dotted var(--mute);transform:translateY(-4px)}
 .empty{background:var(--paper);border:1px dashed var(--line);padding:22px;color:var(--mute);font-size:15px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.below{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"notes photos" "company photos";grid-template-rows:auto 1fr;gap:clamp(28px,4vw,56px) clamp(32px,5vw,72px);align-items:start}
+.b-notes{grid-area:notes}.b-photos{grid-area:photos}.b-company{grid-area:company}
+.note{margin:0 0 14px;font-size:17px}
+.seniors{margin:0;color:var(--ink)}.seniors span{display:block;font-family:"Bodoni Moda",serif;font-style:italic;color:var(--mute);margin-bottom:4px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr);grid-template-areas:"notes" "photos" "company";grid-template-rows:auto}}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .ph{aspect-ratio:3/2;background:var(--paper);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px}
 @media(max-width:760px){.spread{grid-template-columns:1fr}.spread .cover{max-width:220px}.cols{grid-template-columns:1fr}}
@@ -166,10 +171,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 // ---- Add a new show by copying one block below and filling it in. ----
 // cast: [["Role","Student name"], ...]   photos: ["photos/file.jpg", ...]
 // start/end (YYYY-MM-DD) power the "Now playing / Coming up" marquee; tickets: link to buy tickets.
+// notes: a few lines about firsts or milestones   seniors: ["Name", ...] — seniors recognized at the final show
 // credits: [["Book","Name"],["Music & lyrics","Name"]]   team: [["Directed by","Name"],["Student director","Name"]]
 // poster:"posters/file.jpg" swaps the typeset cover for an approved poster image (only once usage is cleared).
 const shows = [
-  {id:"elf-jr-2026", title:"Elf JR.", sub:"The Musical", season:"2026–27", kind:"Musical", dates:"December 3–4, 2026", start:"2026-12-03", end:"2026-12-04", venue:"", poster:"posters/elf.jpg", c:"#1f5132", t:"#ffffff", notes:"", credits:[["Book", "Thomas Meehan & Bob Martin"], ["Music", "Matthew Sklar"], ["Lyrics", "Chad Beguelin"]], team:[], cast:[], photos:[]},
+  {id:"elf-jr-2026", title:"Elf JR.", sub:"The Musical", season:"2026–27", kind:"Musical", dates:"December 3–4, 2026", start:"2026-12-03", end:"2026-12-04", venue:"", poster:"posters/elf.jpg", c:"#1f5132", t:"#ffffff", notes:"The first joint musical between BASA and the middle school students of the Arts & Innovation Magnet program at CFIT (the Center for Innovative Teaching), with a cast of middle and high schoolers performing together.", seniors:[], credits:[["Book", "Thomas Meehan & Bob Martin"], ["Music", "Matthew Sklar"], ["Lyrics", "Chad Beguelin"]], team:[], cast:[], photos:[]},
   {id:"dracula-2026", title:"Dracula", sub:"A Comedy of Terrors", season:"2026–27", kind:"Play", dates:"October 28–30, 2026", start:"2026-10-28", end:"2026-10-30", venue:"", poster:"posters/dracula-2026.jpg", posterFit:"contain", posterBg:"#030406", c:"#2a0d12", t:"#e8e2d6", notes:"A double feature with Rue — two separate plays, each with its own cast and tech crew.", credits:[["Written by", "Gordon Greenberg & Steve Rosen"]], team:[], cast:[], photos:[]},
   {id:"rue-2026", title:"Rue", sub:"A one-act play by Mandy Connor", season:"2026–27", kind:"Play", dates:"October 28–30, 2026", start:"2026-10-28", end:"2026-10-30", venue:"", poster:"posters/rue-2026.jpg", c:"#4b5d3a", t:"#ffffff", notes:"A double feature with Dracula: A Comedy of Terrors — two separate plays, each with its own cast and tech crew.", credits:[["Written by", "Mandy Connor"]], team:[], cast:[], photos:[]},
   {id:"hadestown-2026", title:"Hadestown: Teen Edition", sub:"", season:"2025–26", kind:"Musical", dates:"March 27–28, 2026", start:"2026-03-27", end:"2026-03-28", venue:"Barrow County Schools Performing Arts Center", poster:"posters/hadestown.jpg", c:"#1d1a17", t:"#e9d3a6", notes:"", credits:[["Music, lyrics & book", "Anaïs Mitchell"]], team:[], cast:[], photos:[]},
@@ -266,7 +272,7 @@ function show(s){
     : `<div class="empty">The cast list for this production hasn't been added yet.</div>`;
   const pics = s.photos.length
     ? `<div class="gallery">${s.photos.map(p => `<img src="${esc(p)}" alt="${esc(s.title)} production photo" loading="lazy">`).join("")}</div>`
-    : `<div class="gallery"><div class="ph">Photos coming soon</div><div class="ph">Photos coming soon</div><div class="ph">Photos coming soon</div></div>`;
+    : `<div class="gallery">${Array(6).fill('<div class="ph">Photo coming soon</div>').join("")}</div>`;
   view.innerHTML = ribbon() + `
   <section class="hero band${s.banner?" has-photo":""}"${s.banner?` style="background-image:linear-gradient(90deg,rgba(0,35,75,.92),rgba(0,35,75,.55)),url('${esc(s.banner)}')"`:""}><div class="wrap" style="display:block">
     <a class="back" href="#home">← All productions</a>
@@ -286,11 +292,13 @@ function show(s){
       </div>
     </div>
   </div></section>
-  <section class="band"><div class="sec cols">
-    <div><h2>The company</h2>${cast}</div>
-    <div><h2>Show notes</h2>${s.notes ? `<p>${esc(s.notes)}</p>` : `<div class="empty">Notes about this production — the director, crew, memorable moments — can go here.</div>`}</div>
-  </div></section>
-  <section class="band" style="padding-top:0"><div class="sec"><h2>From the run</h2>${pics}</div></section>`;
+  <section class="band"><div class="sec below">
+    <div class="b-notes"><h2>Show notes</h2>${(s.notes || (s.seniors||[]).length)
+      ? `${s.notes ? `<p class="note">${esc(s.notes)}</p>` : ""}${(s.seniors||[]).length ? `<p class="seniors"><span>Seniors recognized</span>${s.seniors.map(esc).join(" · ")}</p>` : ""}`
+      : `<div class="empty">Notes about this production — firsts, milestones, memorable moments — can go here.</div>`}</div>
+    <div class="b-photos"><h2>From the run</h2>${pics}</div>
+    <div class="b-company"><h2>The company</h2>${cast}</div>
+  </div></section>`;
 }
 
 function about(){
