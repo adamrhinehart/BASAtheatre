@@ -116,6 +116,7 @@ button,.btn{font:inherit;min-height:44px}
 .item{text-decoration:none;display:block;position:relative;isolation:isolate}
 .item::before{content:"";position:absolute;z-index:-1;left:-16%;width:132%;top:0;margin-top:-6%;aspect-ratio:1.32/1.72;background:radial-gradient(closest-side,rgba(125,192,252,.34) 0,rgba(110,182,248,.27) 70%,rgba(85,165,238,.10) 86%,rgba(60,140,225,0) 100%);pointer-events:none}
 .item .cover{transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.item .cover::after{content:"";position:absolute;inset:0;border:1px solid rgba(225,235,250,.32);border-radius:inherit;pointer-events:none}
 .item:hover .cover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.25)}
 .item .cap{margin-top:12px;font-size:14px;color:var(--mute)}
 .item .cap b{display:block;color:var(--ink);font-weight:600;font-size:15px}
