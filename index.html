@@ -315,13 +315,13 @@ function home(){
   view.innerHTML = marquee() + `
   <section class="hero band"><div class="wrap">
     <div>
-      <h1>Every show we've put on the stage</h1>
+      <h1>Every curtain call, remembered</h1>
       <p>The production history of the Barrow Arts &amp; Sciences Academy theatre program: the musicals and plays, the students who brought them to life, and a few photos from each run.</p>
     </div>
     <div class="fan">${[feat[1],feat[0],feat[2]].filter(Boolean).map(s=>cover(s,"a",`href="#${esc(s.id)}" aria-label="${esc(s.title)}, ${esc(s.dates)}"`)).join("")}</div>
   </div>
   <div class="wrap" style="display:block">
-    <div class="striphd"><h2>From the stage</h2><span>${featuredPhotos.length ? "Swipe for more" : "Placeholder images"}</span></div>
+    <div class="striphd"><h2>From the stage</h2>${featuredPhotos.length ? `<span>Swipe for more</span>` : ""}</div>
     <div class="strip">${(featuredPhotos.length ? featuredPhotos : Array(6).fill(null)).map((p, i) => p
       ? `<figure class="shot"><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`
       : `<figure class="shot"><img src="${SAMPLES[i % SAMPLES.length]}" alt="Placeholder stage image" loading="lazy"></figure>`).join("")}</div>
