@@ -158,28 +158,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 // start/end (YYYY-MM-DD) power the "Now playing / Coming up" marquee; tickets: link to buy tickets.
 // poster:"posters/file.jpg" swaps the typeset cover for an approved poster image (only once usage is cleared).
 const shows = [
-  {id:"hadestown-2026", title:"Hadestown", sub:"Teen Edition", season:"2025–26", kind:"Musical",
-   dates:"March 27–28, 2026", start:"2026-03-27", end:"2026-03-28", venue:"Barrow County Schools Performing Arts Center",
-   c:"#1d1a17", t:"#e9d3a6", notes:"", cast:[], photos:[]},
-  {id:"little-mermaid-2024", title:"The Little Mermaid", sub:"Disney's", season:"2023–24", kind:"Musical",
-   dates:"April 26 – May 4, 2024", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center",
-   c:"#0f4e5c", t:"#ffffff", notes:"Presented during Winder's Art Month.", cast:[], photos:[]},
-  {id:"james-peach-2023", title:"James and the Giant Peach", sub:"Roald Dahl's · JR.", season:"2023–24", kind:"Musical",
-   dates:"December 15–16, 2023", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center",
-   c:"#f0a35e", t:"#2a1606", notes:"", cast:[], photos:[]},
-  {id:"elf-jr-2026", title:"Elf", sub:"The Musical · JR.", season:"2026–27", kind:"Musical",
-   dates:"December 3–4, 2026", start:"2026-12-03", end:"2026-12-04", venue:"", tickets:"",
-   c:"#1f5132", t:"#ffffff", notes:"", cast:[], photos:[]},
-  {id:"dracula-2026", title:"Dracula", sub:"A Comedy of Terrors", season:"2026–27", kind:"Play",
-   dates:"October 28–30, 2026", start:"2026-10-28", end:"2026-10-30", venue:"",
-   c:"#2a0d12", t:"#e8e2d6", notes:"Performed alongside Rue.", cast:[], photos:[]},
-  {id:"rue-2026", title:"Rue", sub:"", season:"2026–27", kind:"Play",
-   dates:"October 28–30, 2026", start:"2026-10-28", end:"2026-10-30", venue:"",
-   c:"#4b5d3a", t:"#ffffff", notes:"Performed alongside Dracula: A Comedy of Terrors.", cast:[], photos:[]},
-  {id:"mamma-mia", title:"Mamma Mia!", sub:"", season:"", kind:"Musical",
-   dates:"", venue:"", c:"#2c6fb7", t:"#ffffff", notes:"", cast:[], photos:[]},
-  {id:"footloose", title:"Footloose", sub:"The Musical", season:"", kind:"Musical",
-   dates:"", venue:"", c:"#b5172b", t:"#ffffff", notes:"", cast:[], photos:[]}
+  {id:"elf-jr-2026", title:"Elf", sub:"The Musical · JR.", season:"2026–27", kind:"Musical", dates:"December 3–4, 2026", start:"2026-12-03", end:"2026-12-04", venue:"", c:"#1f5132", t:"#ffffff", notes:"", cast:[], photos:[]},
+  {id:"dracula-2026", title:"Dracula", sub:"A Comedy of Terrors", season:"2026–27", kind:"Play", dates:"October 28–30, 2026", start:"2026-10-28", end:"2026-10-30", venue:"", c:"#2a0d12", t:"#e8e2d6", notes:"Performed alongside Rue.", cast:[], photos:[]},
+  {id:"rue-2026", title:"Rue", sub:"", season:"2026–27", kind:"Play", dates:"October 28–30, 2026", start:"2026-10-28", end:"2026-10-30", venue:"", c:"#4b5d3a", t:"#ffffff", notes:"Performed alongside Dracula: A Comedy of Terrors.", cast:[], photos:[]},
+  {id:"hadestown-2026", title:"Hadestown", sub:"Teen Edition", season:"2025–26", kind:"Musical", dates:"March 27–28, 2026", start:"2026-03-27", end:"2026-03-28", venue:"Barrow County Schools Performing Arts Center", c:"#1d1a17", t:"#e9d3a6", notes:"", cast:[], photos:[]},
+  {id:"underdog-2025", title:"Underdog", sub:"The Other Other Brontë", season:"2025–26", kind:"Play", dates:"October 3–4, 2025", venue:"Barrow County Schools Performing Arts Center", c:"#111111", t:"#ffffff", notes:"", cast:[], photos:[]},
+  {id:"midsummer-jersey-2025", title:"Midsummer/Jersey", sub:"Ken Ludwig's", season:"2024–25", kind:"Play", dates:"April 24–26, 2025", venue:"BASA Black Box", c:"#3c8fb5", t:"#f6e04b", notes:"", cast:[], photos:[]},
+  {id:"matilda-2025", title:"Matilda", sub:"Roald Dahl's · The Musical", season:"2024–25", kind:"Musical", dates:"March 28–30, 2025", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center", c:"#0b1f4a", t:"#ffffff", notes:"", cast:[], photos:[]},
+  {id:"little-women-2024", title:"Little Women", sub:"A full-length play", season:"2024–25", kind:"Play", dates:"December 12–14, 2024", venue:"BASA Black Box", c:"#b08db8", t:"#1b1020", notes:"", cast:[], photos:[]},
+  {id:"something-rotten-2024", title:"Something Rotten!", sub:"JR.", season:"2024–25", kind:"Musical", dates:"October 24–26, 2024", venue:"BASA Black Box", c:"#8a2b1d", t:"#f3e3c3", notes:"", cast:[], photos:[]},
+  {id:"little-mermaid-2024", title:"The Little Mermaid", sub:"Disney's", season:"2023–24", kind:"Musical", dates:"April 26 – May 4, 2024", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center", c:"#0f4e5c", t:"#ffffff", notes:"Presented during Winder's Art Month.", cast:[], photos:[]},
+  {id:"puffs-2024", title:"Puffs", sub:"Or Seven Increasingly Eventful Years…", season:"2023–24", kind:"Play", dates:"March 21–23, 2024", venue:"BASA Black Box", c:"#e8d84a", t:"#141414", notes:"", cast:[], photos:[]},
+  {id:"james-peach-2023", title:"James and the Giant Peach", sub:"Roald Dahl's · JR.", season:"2023–24", kind:"Musical", dates:"December 15–16, 2023", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center", c:"#f0a35e", t:"#2a1606", notes:"", cast:[], photos:[]},
+  {id:"brothers-grimm-2023", title:"The Brothers Grimm", sub:"Spectaculathon", season:"2023–24", kind:"Play", dates:"October 25–26, 2023", venue:"BASA Black Box", est:true, c:"#515d48", t:"#111111", notes:"", cast:[], photos:[]},
+  {id:"junie-b-jones-2023", title:"Junie B. Jones", sub:"The Musical · JR.", season:"2022–23", kind:"Musical", dates:"May 10, 2023", venue:"Barrow Arts & Sciences Academy", c:"#6a3fa0", t:"#ffffff", notes:"", cast:[], photos:[]},
+  {id:"miss-electricity-2023", title:"Miss Electricity", sub:"", season:"2022–23", kind:"Play", dates:"April 26–27, 2023", venue:"Barrow Arts & Sciences Academy", est:true, c:"#c13d6a", t:"#fff36b", notes:"", cast:[], photos:[]},
+  {id:"mamma-mia-2023", title:"Mamma Mia!", sub:"", season:"2022–23", kind:"Musical", dates:"March 23–26, 2023", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center", est:true, c:"#0a1f9a", t:"#5fd0ff", notes:"Presented by the BASA chorus and drama programs.", cast:[], photos:[]},
+  {id:"freaky-friday-2022", title:"Freaky Friday", sub:"One-Act Edition", season:"2022–23", kind:"Musical", dates:"October 26–27, 2022", venue:"Innovation Amphitheater", est:true, c:"#391648", t:"#ff8a5c", notes:"", cast:[], photos:[]},
+  {id:"footloose-2022", title:"Footloose", sub:"The Musical", season:"2021–22", kind:"Musical", dates:"May 6–7, 2022", venue:"Colleen O. Williams Theatre, Winder Cultural Arts Center", c:"#5a2d7a", t:"#ffffff", notes:"", cast:[], photos:[]},
+  {id:"rainbow-fish-2022", title:"The Rainbow Fish", sub:"", season:"2021–22", kind:"Play", dates:"March 24–25, 2022", venue:"Statham Elementary", est:true, c:"#7e9694", t:"#1c2a6b", notes:"", cast:[], photos:[]},
+  {id:"back-cover-2021", title:"Back Cover", sub:"", season:"2021–22", kind:"Play", dates:"October 19–20, 2021", venue:"Innovation Amphitheater", c:"#8ba4ad", t:"#ffffff", notes:"", cast:[], photos:[]}
 ];
 
 // Production photos for the home page strip: {src:"photos/hadestown-1.jpg", show:"hadestown-2026", caption:"Hadestown, 2026"}
@@ -190,7 +188,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&l
 const view = document.getElementById("view");
 
 const cover = (s, tag="div", extra="") => s.poster
-  ? `<${tag} class="cover poster" ${extra}><img src="${esc(s.poster)}" alt="${esc(s.title)} poster"></${tag}>`
+  ? `<${tag} class="cover poster" style="background:${esc(s.posterBg||"#000")}" ${extra}><img style="object-fit:${s.posterFit==="contain"?"contain":"cover"}" src="${esc(s.poster)}" alt="${esc(s.title)} poster"></${tag}>`
   : `<${tag} class="cover" style="--c:${esc(s.c)};--t:${esc(s.t)}" ${extra}><div class="in">
     <span class="pre">BASA Theatre presents</span>
     <span><span class="sub">${esc(s.sub)}</span><div class="ttl">${esc(s.title)}</div><div class="orn"></div></span>
@@ -220,7 +218,7 @@ function home(){
   const groups = {};
   shows.forEach(s => (groups[s.season || ""] ||= []).push(s));
   const order = Object.keys(groups).sort((a,b) => !a ? 1 : !b ? -1 : b.localeCompare(a));
-  const feat = shows.filter(s => s.season).slice(0,3);
+  const feat = shows.filter(s => s.season && s.poster).concat(shows.filter(s => s.season && !s.poster)).slice(0,3);
   view.innerHTML = marquee() + `
   <section class="hero band"><div class="wrap">
     <div>
@@ -240,7 +238,7 @@ function home(){
       <div><h2>${k ? esc(k) : "More shows"}</h2>${k ? "" : `<div class="note">Dates being confirmed</div>`}${groups[k].length>2?`<span class="swipe">Swipe for more →</span>`:""}</div>
       <div class="shelf">${groups[k].map(s => `<a class="item" href="#${esc(s.id)}">
         ${cover(s)}
-        <div class="cap"><b>${esc(s.title)}</b>${s.dates ? esc(s.dates) : `<span class="tbd">Year to confirm</span>`}</div>
+        <div class="cap"><b>${esc(s.title)}</b>${s.dates ? esc(s.dates) : ""}${(!s.dates||s.est) ? `<br><span class="tbd">Year to confirm</span>` : ""}</div>
       </a>`).join("")}</div>
     </div>`).join("")}
   </div></section>`;
@@ -264,7 +262,7 @@ function show(s){
         <dl>
           <dt>Season</dt><dd>${esc(s.season || "To be confirmed")}</dd>
           <dt>Type</dt><dd>${esc(s.kind)}</dd>
-          <dt>Performances</dt><dd>${esc(s.dates || "To be confirmed")}</dd>
+          <dt>Performances</dt><dd>${esc(s.dates || "To be confirmed")}${s.est ? " (year estimated)" : ""}</dd>
           <dt>Venue</dt><dd>${esc(s.venue || "To be confirmed")}</dd>
         </dl>
       </div>
@@ -281,7 +279,7 @@ function about(){
   view.innerHTML = ribbon() + `
   <section class="hero band"><div class="wrap" style="display:block">
     <h1>About the program</h1>
-    <p>Barrow Arts &amp; Sciences Academy opened in Winder in 2020. Its young theatre program stages musicals and plays each year, and this archive keeps a record of every one.</p>
+    <p>Barrow Arts &amp; Sciences Academy opened in Winder in 2020, and its students have been putting on plays and musicals since the fall of 2021. This archive keeps a record of every one.</p>
   </div></section>
   <section class="band"><div class="sec"><div class="empty">A few words from the director, how to get involved, and where to find tickets can go here.</div></div></section>`;
 }
