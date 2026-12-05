@@ -261,14 +261,15 @@ const SAMPLE_CAPS = ["Placeholder image: stage curtain","Placeholder image: spot
 // Creative team. current:true = Current Creative Team, false = Former. photo: "photos/name.jpg".
 // Each person's productions are listed automatically from the shows' team credits.
 const people = [
-  {name:"Victoria Allen", role:"Drama Teacher", current:true, bio:"", photo:"photos/team-allen-victoria.jpg"},
-  {name:"Haley Mitchell", role:"Music Director · Choral Director", current:true, bio:"", photo:"photos/team-mitchell-haley.jpg"},
-  {name:"Thomas Scott", role:"Theatre Director · Drama Teacher", current:true, bio:"", photo:"photos/team-scott-thomas.jpg"},
-  {name:"Bethany Barnes", role:"Founding Director", current:false, bio:"", photo:"photos/team-barnes-bethany.jpg"},
-  {name:"Elizabeth Osborn-Kibbe", role:"Dance Teacher · Choreographer", current:false, bio:"", photo:"photos/team-osborn-kibbe-elizabeth.jpg"},
-  {name:"Sherelle Patisaul", role:"Director · Drama Teacher", current:false, bio:"", photo:"photos/team-patisaul-sherelle.jpg"}
+  {name:"Victoria Allen", order:3, role:"Drama Teacher", current:true, bio:"", photo:"photos/team-allen-victoria.jpg"},
+  {name:"Haley Mitchell", order:1, role:"Music Director · Choral Director", current:true, bio:"", photo:"photos/team-mitchell-haley.jpg"},
+  {name:"Thomas Scott", order:2, role:"Theatre Director · Drama Teacher", current:true, bio:"", photo:"photos/team-scott-thomas.jpg"},
+  {name:"Bethany Barnes", order:2, role:"Founding Director", current:false, bio:"", photo:"photos/team-barnes-bethany.jpg"},
+  {name:"Elizabeth Osborn-Kibbe", order:3, role:"Dance Teacher · Choreographer", current:false, bio:"", photo:"photos/team-osborn-kibbe-elizabeth.jpg"},
+  {name:"Sherelle Patisaul", order:1, role:"Director · Drama Teacher", current:false, bio:"", photo:"photos/team-patisaul-sherelle.jpg"}
 ];
-const byLast = (a, b) => a.name.split(" ").pop().localeCompare(b.name.split(" ").pop());
+// order: seniority within each section (1 = longest-serving); ties fall back to last name.
+const byLast = (a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.split(" ").pop().localeCompare(b.name.split(" ").pop());
 let LB = [], LBi = 0;
 const gallery = (list, title) => { const k = "g" + Math.random().toString(36).slice(2,7); GAL[k] = list; return `<div class="gallery" data-g="${k}">${list.map((p, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p.src)}" alt="${esc(p.caption || title + " photo")}" loading="lazy"></button>`).join("")}</div>`; };
 const GAL = {};
