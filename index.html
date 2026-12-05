@@ -128,6 +128,9 @@ button,.btn{font:inherit;min-height:44px}
 .spread .cover{box-shadow:0 16px 36px rgba(0,0,0,.35)}
 .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;opacity:.85;margin-bottom:22px}
 .back:hover{opacity:1;text-decoration:underline}
+.facts{position:relative;z-index:0}
+.facts::before{content:"";position:absolute;z-index:-1;top:-400px;bottom:-400px;left:-56px;right:-100vw;background:linear-gradient(90deg,rgba(0,82,156,0),#00529c 160px)}
+@media(max-width:760px){.facts::before{top:-28px;left:-100vw;background:linear-gradient(180deg,rgba(0,82,156,0),#00529c 90px)}}
 .facts h1{font-size:clamp(36px,5vw,56px)}
 .facts .kicker{font-family:"Bodoni Moda",serif;font-style:italic;font-size:20px;opacity:.9;margin-top:10px}
 .facts dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:26px 0 0;font-size:16px}
