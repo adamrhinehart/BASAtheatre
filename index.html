@@ -144,6 +144,8 @@ button,.btn{font:inherit;min-height:44px}
 .facts dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:26px 0 0;font-size:16px}
 .facts dt{opacity:.7}
 .facts dd{margin:0}
+.facts dl{max-width:620px}
+.facts dt.rule{grid-column:1/-1;height:0;border-top:1px solid rgba(255,255,255,.28);margin:8px 0}
 .sec{max-width:1240px;margin:0 auto}
 .sec h2{font-size:34px;margin-bottom:16px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
@@ -353,12 +355,12 @@ function show(s){
         <h1>${esc(s.title)}</h1>
         ${s.sub ? `<div class="kicker">${esc(s.sub)}</div>` : ""}
         <dl>
-          <dt>Season</dt><dd>${esc(s.season || "To be confirmed")}</dd>
+          <dt>Performances</dt><dd>${esc(s.dates || "To be confirmed")}${s.est ? " (year estimated)" : ""}</dd>
+          ${(s.team&&s.team.length ? s.team : [["Directed by",""]]).map(([r,n]) => `<dt>${esc(r)}</dt><dd>${esc(n || "To be added")}</dd>`).join("")}
+          <dt>Venue</dt><dd>${esc(s.venue || "To be confirmed")}</dd>
+          <dt class="rule" aria-hidden="true"></dt>
           <dt>Type</dt><dd>${esc(s.kind)}</dd>
           ${(s.credits||[]).map(([r,n]) => `<dt>${esc(r)}</dt><dd>${esc(n)}</dd>`).join("")}
-          ${(s.team&&s.team.length ? s.team : [["Directed by",""]]).map(([r,n]) => `<dt>${esc(r)}</dt><dd>${esc(n || "To be added")}</dd>`).join("")}
-          <dt>Performances</dt><dd>${esc(s.dates || "To be confirmed")}${s.est ? " (year estimated)" : ""}</dd>
-          <dt>Venue</dt><dd>${esc(s.venue || "To be confirmed")}</dd>
         </dl>
       </div>
     </div>
