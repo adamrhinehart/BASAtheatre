@@ -181,7 +181,7 @@ button,.btn{font:inherit;min-height:44px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px}
 .person{background:#134784;border-radius:3px;padding:clamp(18px,2vw,24px);box-shadow:0 10px 28px rgba(0,0,0,.18);display:grid;grid-template-columns:clamp(140px,30%,190px) minmax(0,1fr);gap:clamp(18px,2.4vw,28px);align-items:start}
 .person .pic{aspect-ratio:4/5;border-radius:2px;overflow:hidden;background:linear-gradient(160deg,#2a6fbe,#0b2f5e);display:grid;place-items:center}
-.person .pic img{width:100%;height:100%;object-fit:cover}
+.person .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .person .pic span{font-family:"Bodoni Moda",serif;font-size:48px;color:rgba(255,255,255,.75)}
 .person .txt{padding-top:6px}
 .person .shows b{display:block;font-weight:600;color:#fff;margin-bottom:4px}
@@ -261,13 +261,14 @@ const SAMPLE_CAPS = ["Placeholder image: stage curtain","Placeholder image: spot
 // Creative team. current:true = Current Creative Team, false = Former. photo: "photos/name.jpg".
 // Each person's productions are listed automatically from the shows' team credits.
 const people = [
-  {name:"Mr. Scott", role:"Theatre Director", current:true, bio:"", photo:""},
-  {name:"Name to come", role:"Theatre Director", current:true, bio:"", photo:""},
-  {name:"Haley Mitchell", role:"Music Director · Choral Director", current:true, bio:"", photo:""},
+  {name:"Victoria Allen", role:"Drama Teacher", current:true, bio:"", photo:"photos/team-allen-victoria.jpg"},
+  {name:"Haley Mitchell", role:"Music Director · Choral Director", current:true, bio:"", photo:"photos/team-mitchell-haley.jpg"},
+  {name:"Thomas Scott", role:"Theatre Director · Drama Teacher", current:true, bio:"", photo:"photos/team-scott-thomas.jpg"},
   {name:"Bethany Barnes", role:"Founding Director", current:false, bio:"", photo:""},
-  {name:"Sherelle Patisaul", role:"Director", current:false, bio:"", photo:""},
-  {name:"Elizabeth Osborn-Kibbe", role:"Choreographer", current:false, bio:"", photo:""}
+  {name:"Elizabeth Osborn-Kibbe", role:"Dance Teacher · Choreographer", current:false, bio:"", photo:""},
+  {name:"Sherelle Patisaul", role:"Director · Drama Teacher", current:false, bio:"", photo:"photos/team-patisaul-sherelle.jpg"}
 ];
+const byLast = (a, b) => a.name.split(" ").pop().localeCompare(b.name.split(" ").pop());
 let LB = [], LBi = 0;
 const gallery = (list, title) => { const k = "g" + Math.random().toString(36).slice(2,7); GAL[k] = list; return `<div class="gallery" data-g="${k}">${list.map((p, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p.src)}" alt="${esc(p.caption || title + " photo")}" loading="lazy"></button>`).join("")}</div>`; };
 const GAL = {};
@@ -424,9 +425,9 @@ function team(){
   </div></section>
   <section class="band"><div class="sec">
     <div class="below" style="display:block"><h2>Current Creative Team</h2></div>
-    <div class="people">${people.filter(p => p.current).map(card).join("")}</div>
+    <div class="people">${people.filter(p => p.current).sort(byLast).map(card).join("")}</div>
     <div class="below" style="display:block;margin-top:clamp(40px,5vw,64px)"><h2>Former Creative Team</h2></div>
-    <div class="people">${people.filter(p => !p.current).map(card).join("")}</div>
+    <div class="people">${people.filter(p => !p.current).sort(byLast).map(card).join("")}</div>
   </div></section>`;
 }
 
