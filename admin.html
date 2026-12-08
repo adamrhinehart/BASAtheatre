@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BASA Theatre · Admin</title>
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/open-sans-latin-wght-normal.woff2) format('woff2')}
+:root{--bg:#06274f;--panel:#0f3a6e;--panel2:#134784;--line:rgba(255,255,255,.14);--ink:#fff;--mute:#b9cbe3;--accent:#2a86dc;--gold:#f5c542;--red:#b8202f;--ok:#2e9e5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
+a{color:#7dc0fc}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;margin:0}
+button,input,select,textarea{font:inherit}
+.top{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px clamp(14px,3vw,32px);background:#0a64b8;box-shadow:0 4px 14px rgba(0,12,35,.3);position:sticky;top:0;z-index:20}
+.top .brand{font-weight:700;font-size:18px;letter-spacing:.02em}
+.top .brand i{font-family:"Bodoni Moda",serif;font-weight:400}
+@media(max-width:520px){.top{flex-wrap:wrap}.top .who span{width:100%}}
+.top .who{font-size:13px;color:#dbe8f7;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+main{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+.btn{min-height:40px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#7dc0fc}
+.btn.primary{background:#fff;color:#0a3260;border-color:#fff;font-weight:600}
+.btn.gold{background:var(--gold);color:#1b1400;border-color:var(--gold);font-weight:700}
+.btn.danger{color:#ffb3bd;border-color:rgba(255,120,140,.4)}
+.btn.small{min-height:32px;padding:0 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,2.4vw,24px);margin-bottom:18px}
+.card h2{font-size:22px;margin-bottom:4px}
+.card .hint{color:var(--mute);font-size:13px;margin:0 0 14px}
+label.f{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=url],input[type=search],select,textarea{width:100%;min-height:40px;padding:8px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:#082f5c;color:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.toolbar .l,.toolbar .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{padding:10px 14px;border-radius:4px;margin-bottom:14px;font-size:14px}
+.msg.ok{background:rgba(46,158,91,.18);border:1px solid rgba(46,158,91,.5)}
+.msg.err{background:rgba(184,32,47,.2);border:1px solid rgba(255,120,140,.5)}
+.msg.info{background:rgba(42,134,220,.16);border:1px solid rgba(42,134,220,.5)}
+.season{margin:22px 0 8px;font-size:20px;color:#dbe8f7}
+.slist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.slist li{display:flex;align-items:center;gap:14px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.slist .thumb{width:40px;height:64px;border-radius:2px;background:#0b2a50 center/cover no-repeat;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.slist .t{flex:1;min-width:0}
+.slist .t b{display:block}
+.slist .t span{color:var(--mute);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.chips:empty{display:none}
+.chip{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:2px;background:rgba(255,255,255,.12);color:var(--mute)}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:28px 1fr 1fr 120px auto;gap:6px;align-items:start;background:#0b3566;border:1px solid var(--line);border-radius:4px;padding:6px}
+.row.two{grid-template-columns:28px 1fr 1.4fr auto}
+.row.one{grid-template-columns:28px 1fr auto}
+.row.dragging{opacity:.4}
+.row.over{outline:2px dashed var(--accent)}
+.handle{cursor:grab;color:var(--mute);display:flex;align-items:center;justify-content:center;min-height:40px;user-select:none;font-size:18px}
+.rowbtns{display:flex;gap:4px}
+.rowbtns button{width:34px;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:4px;cursor:pointer}
+.rowbtns button:hover{color:#fff;border-color:#7dc0fc}
+.row .bio{grid-column:2 / -2}
+.row .bio textarea{min-height:60px}
+@media(max-width:640px){.row{grid-template-columns:24px 1fr auto}.row>input:nth-of-type(2),.row>input:nth-of-type(3){grid-column:2}.row.two{grid-template-columns:24px 1fr auto}.row.two>input:nth-of-type(2){grid-column:2}}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.imgbox{background:#0b3566;border:1px solid var(--line);border-radius:4px;padding:8px}
+.imgbox img{width:100%;height:120px;object-fit:cover;border-radius:2px;display:block;background:#062142}
+.imgbox input{margin-top:6px;min-height:34px;font-size:13px}
+.imgbox .rowbtns{margin-top:6px;justify-content:space-between}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pslot{background:#0b3566;border:1px solid var(--line);border-radius:4px;padding:12px}
+.pslot .pv{height:220px;display:flex;align-items:center;justify-content:center;background:#062142 center/contain no-repeat;border-radius:2px;margin:8px 0;color:var(--mute);font-size:13px}
+.savebar{position:sticky;bottom:0;background:rgba(6,39,79,.96);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px;z-index:10}
+.savebar .state{color:var(--mute);font-size:14px}
+.savebar .state.dirty{color:var(--gold)}
+.login{max-width:420px;margin:8vh auto}
+.check li{margin:2px 0}
+.hidden{display:none!important}
+details.paste summary{cursor:pointer;color:#7dc0fc;font-size:14px;margin-top:10px}
+details.paste textarea{margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.colors{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.colors input[type=color]{width:52px;height:40px;padding:2px;border-radius:4px;border:1px solid var(--line);background:#082f5c}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">BASA <i>Theatre</i> · Admin</div>
+  <div class="who" id="who"></div>
+</header>
+<main id="app"><p style="color:var(--mute)">Loading…</p></main>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+const SUPA_URL = "https://bediyytnezugipmozhij.supabase.co";
+const SUPA_KEY = "sb_publishable_SrpJGMgnjKEgGxKFCuWixw_ArYYgiWD";   // publishable key: safe to include; security comes from the database rules
+const SITE_URL = "./";
+const sb = createClient(SUPA_URL, SUPA_KEY);
+const app = document.getElementById("app"), who = document.getElementById("who");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KINDS = ["Musical", "Play", "Comedy showcase", "Children's show", "One-act", "Other"];
+let me = null, role = null, dirty = false;
+
+/* ---------------- auth ---------------- */
+async function boot(){
+  const { data: { session } } = await sb.auth.getSession();
+  me = session?.user || null;
+  if (!me) return loginView();
+  const { data } = await sb.from("editors").select("role, display_name").eq("user_id", me.id).maybeSingle();
+  role = data?.role || null;
+  who.innerHTML = `<span>${esc(me.email)}${role ? ` · ${role === "sponsor" ? "Sponsor" : "Editor"}` : ""}</span><a class="btn small" href="${SITE_URL}" target="_blank" rel="noopener">View site</a><button class="btn small" id="out">Sign out</button>`;
+  document.getElementById("out").onclick = async () => { await sb.auth.signOut(); location.hash = ""; location.reload(); };
+  if (!role) return pendingView();
+  route();
+}
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") boot(); });
+
+function loginView(){
+  who.innerHTML = "";
+  app.innerHTML = `<div class="login card">
+    <h2>Sign in</h2><p class="hint">For BASA Theatre editors. New here? Create an account, then ask the faculty sponsor to approve it.</p>
+    <div id="lmsg"></div>
+    <form id="lf" class="grid">
+      <div><label class="f" for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+      <div><label class="f" for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="8" required></div>
+      <div class="addbar"><button class="btn primary" type="submit">Sign in</button><button class="btn" type="button" id="su">Create account</button></div>
+    </form></div>`;
+  const msg = (t, k) => document.getElementById("lmsg").innerHTML = `<div class="msg ${k}">${esc(t)}</div>`;
+  document.getElementById("lf").onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value });
+    if (error) msg(error.message === "Email not confirmed" ? "Please confirm your email first (check your inbox), or ask the sponsor to approve your account." : error.message, "err");
+  };
+  document.getElementById("su").onclick = async () => {
+    if (!em.value || pw.value.length < 8) return msg("Enter your email and a password of at least 8 characters, then press Create account.", "err");
+    const { error } = await sb.auth.signUp({ email: em.value.trim(), password: pw.value, options: { emailRedirectTo: location.href.split("#")[0] } });
+    msg(error ? error.message : "Account created. Check your email to confirm it, then ask the faculty sponsor to approve you as an editor.", error ? "err" : "ok");
+  };
+}
+function pendingView(){
+  app.innerHTML = `<div class="login card"><h2>Waiting for approval</h2>
+    <p>You're signed in as <b>${esc(me.email)}</b>, but this account hasn't been approved as an editor yet.</p>
+    <p class="hint">Ask the faculty sponsor to approve you. Once they do, reload this page.</p>
+    <button class="btn" onclick="location.reload()">Reload</button></div>`;
+}
+
+/* ---------------- routing ---------------- */
+addEventListener("hashchange", () => { if (me && role) route(); });
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+function route(){
+  const h = location.hash.slice(1);
+  if (h === "new") return editView(null);
+  if (h.startsWith("edit/")) return editView(decodeURIComponent(h.slice(5)));
+  listView();
+}
+
+/* ---------------- list ---------------- */
+async function listView(){
+  dirty = false;
+  app.innerHTML = `<p style="color:var(--mute)">Loading shows…</p>`;
+  const [{ data: shows, error }, { data: pubs }] = await Promise.all([
+    sb.from("shows").select("id,title,season,dates_text,start_date,poster_url,sample_cast,updated_at").order("season", { ascending: false }).order("start_date", { ascending: true, nullsFirst: false }),
+    sb.from("publishes").select("published_at").order("published_at", { ascending: false }).limit(1)
+  ]);
+  if (error) { app.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+  const lastPub = pubs?.[0]?.published_at;
+  const changed = shows.filter(s => !lastPub || new Date(s.updated_at) > new Date(lastPub)).length;
+  const bySeason = {};
+  shows.forEach(s => (bySeason[s.season || "No season"] ||= []).push(s));
+  app.innerHTML = `
+    <div class="toolbar">
+      <div class="l"><h1 style="font-size:30px">Productions</h1></div>
+      <div class="r"><a class="btn primary" href="#new">+ New show</a>${role === "sponsor" ? `<button class="btn gold" id="pub">Publish to site</button>` : ""}</div>
+    </div>
+    <div id="pmsg"></div>
+    <div class="msg info">${lastPub ? `Last published ${new Date(lastPub).toLocaleString()}.` : "Not published yet."} ${changed ? `<b>${changed} show${changed > 1 ? "s" : ""} changed since.</b>` : "Everything is published."} ${role === "sponsor" ? "" : "Only the sponsor can publish."}</div>
+    <input type="search" id="q" placeholder="Search shows…" aria-label="Search shows">
+    <div id="lst"></div>`;
+  const draw = q => {
+    document.getElementById("lst").innerHTML = Object.entries(bySeason).map(([season, list]) => {
+      const items = list.filter(s => !q || (s.title + " " + s.season).toLowerCase().includes(q));
+      if (!items.length) return "";
+      return `<h3 class="season">${esc(season)}</h3><ul class="slist">${items.map(s => `<li>
+        <div class="thumb" style="${s.poster_url ? `background-image:url('${esc(imgUrl(s.poster_url))}')` : ""}"></div>
+        <div class="t"><b>${esc(s.title)}</b><span>${esc(s.dates_text || "Dates to be announced")}</span>
+          <div class="chips">${s.sample_cast ? `<span class="chip">Sample cast</span>` : ""}${lastPub && new Date(s.updated_at) > new Date(lastPub) ? `<span class="chip" style="background:var(--gold);color:#1b1400">Unpublished changes</span>` : ""}</div></div>
+        <a class="btn small" href="#edit/${encodeURIComponent(s.id)}">Edit</a></li>`).join("")}</ul>`;
+    }).join("");
+  };
+  draw("");
+  document.getElementById("q").oninput = e => draw(e.target.value.trim().toLowerCase());
+  const pb = document.getElementById("pub");
+  if (pb) pb.onclick = publish;
+}
+const imgUrl = u => !u ? "" : /^https?:/.test(u) ? u : SITE_URL + u;
+
+/* ---------------- editor ---------------- */
+async function editView(id){
+  app.innerHTML = `<p style="color:var(--mute)">Loading…</p>`;
+  let s = { id: "", title: "", subtitle: "", season: guessSeason(), kind: "Musical", credits: [], team: [["Directed by", ""]], color: "#123a6b", text_color: "#ffffff" };
+  let people = [], notes = [], photos = [];
+  if (id) {
+    const [a, b, c, d] = await Promise.all([
+      sb.from("shows").select("*").eq("id", id).maybeSingle(),
+      sb.from("show_people").select("*").eq("show_id", id).order("position"),
+      sb.from("show_notes").select("*").eq("show_id", id).order("position"),
+      sb.from("show_photos").select("*").eq("show_id", id).order("position")
+    ]);
+    if (!a.data) { app.innerHTML = `<div class="msg err">Show not found.</div><a class="btn" href="#">Back</a>`; return; }
+    s = a.data; people = b.data || []; notes = c.data || []; photos = d.data || [];
+  }
+  const cast = people.filter(p => p.section === "cast"), crew = people.filter(p => p.section === "crew");
+  app.innerHTML = `
+  <div class="toolbar"><div class="l"><a class="btn small" href="#">← All shows</a><h1 style="font-size:28px">${id ? esc(s.title) : "New show"}</h1></div>
+    <div class="r">${id ? `<a class="btn small" href="${SITE_URL}#${encodeURIComponent(id)}" target="_blank" rel="noopener">View on site</a>` : ""}</div></div>
+  <div id="emsg"></div>
+  <form id="ef" autocomplete="off">
+  <section class="card"><h2>The show</h2><p class="hint">What visitors see at the top of the show page.</p>
+    <div class="grid g2">
+      <div><label class="f" for="title">Title *</label><input id="title" type="text" required value="${esc(s.title)}"></div>
+      <div><label class="f" for="subtitle">Subtitle</label><input id="subtitle" type="text" placeholder="e.g. The Musical" value="${esc(s.subtitle)}"></div>
+      <div><label class="f" for="season">Season *</label><input id="season" type="text" required placeholder="2026–27" value="${esc(s.season)}"></div>
+      <div><label class="f" for="kind">Type</label><select id="kind">${KINDS.concat(KINDS.includes(s.kind) || !s.kind ? [] : [s.kind]).map(k => `<option${k === s.kind ? " selected" : ""}>${esc(k)}</option>`).join("")}</select></div>
+      <div><label class="f" for="venue">Venue</label><input id="venue" type="text" list="venues" value="${esc(s.venue)}"><datalist id="venues"><option>Barrow County Schools Performing Arts Center</option><option>BASA Black Box</option><option>Colleen O. Williams Theatre, Winder Cultural Arts Center</option></datalist></div>
+      <div><label class="f" for="slug">Web address</label><input id="slug" type="text" value="${esc(s.id)}" ${id ? "readonly" : ""} placeholder="filled in automatically"><span class="hint" style="font-size:12px">${id ? "Can't be changed after creating, so links keep working." : "Letters, numbers and dashes. Filled in from the title."}</span></div>
+    </div>
+    <div style="margin-top:14px"><label class="f" for="synopsis">Synopsis (one or two sentences)</label><textarea id="synopsis">${esc(s.synopsis)}</textarea></div>
+  </section>
+
+  <section class="card"><h2>Dates and tickets</h2><p class="hint">These dates drive the site automatically: the ticket bar, “Coming soon” and “Now playing” tags, and when the cast list appears.</p>
+    <div class="grid g3">
+      <div><label class="f" for="start_date">Opening night</label><input id="start_date" type="date" value="${esc(s.start_date)}"></div>
+      <div><label class="f" for="end_date">Closing night</label><input id="end_date" type="date" value="${esc(s.end_date)}"></div>
+      <div><label class="f" for="dates_text">Dates as shown</label><input id="dates_text" type="text" placeholder="March 11–13, 2027" value="${esc(s.dates_text)}"></div>
+      <div><label class="f" for="announced_on">Announced on</label><input id="announced_on" type="date" value="${esc(s.announced_on)}"></div>
+      <div><label class="f" for="cast_on">Cast list goes public</label><input id="cast_on" type="date" value="${esc(s.cast_on)}"></div>
+      <div><label class="f" for="tickets_open">Tickets on sale</label><input id="tickets_open" type="date" value="${esc(s.tickets_open)}"></div>
+    </div>
+    <div style="margin-top:14px"><label class="f" for="tickets_url">Ticket link</label><input id="tickets_url" type="url" placeholder="https://…" value="${esc(s.tickets_url)}"></div>
+  </section>
+
+  <section class="card"><h2>Creative team</h2><p class="hint">Directors and other leads for this production.</p>
+    <div class="rows" id="team"></div><div class="addbar"><button type="button" class="btn small" data-add="team">+ Add person</button></div>
+    <h2 style="margin-top:20px">Writing credits</h2><p class="hint">e.g. Book · Heather Hach, Music &amp; lyrics · …</p>
+    <div class="rows" id="credits"></div><div class="addbar"><button type="button" class="btn small" data-add="credits">+ Add credit</button></div>
+  </section>
+
+  <section class="card"><h2>Cast</h2><p class="hint">One row per person, in billing order. Drag the ⋮⋮ handle (or use ↑ ↓) to reorder. Several people with the same role, like Ensemble, are combined on the site.</p>
+    <div class="rows" id="cast"></div>
+    <div class="addbar"><button type="button" class="btn small" data-add="cast">+ Add cast member</button></div>
+    <details class="paste"><summary>Paste a whole cast list</summary><p class="hint" style="margin-top:6px">One person per line: <code>Role, Name, Class year</code>. Columns copied from a spreadsheet work too.</p><textarea id="pastecast" placeholder="Elle Woods, Avery Holt, 2027&#10;Emmett Forrest, Brooke Greer, 2028"></textarea><div class="addbar"><button type="button" class="btn small" id="dopaste" data-target="cast">Add these to the cast</button></div></details>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--mute)"><input type="checkbox" id="sample_cast" ${s.sample_cast ? "checked" : ""}> This is a sample (placeholder) cast list</label>
+  </section>
+
+  <section class="card"><h2>Crew</h2><p class="hint">Stage management, lights, sound, costumes and so on.</p>
+    <div class="rows" id="crew"></div>
+    <div class="addbar"><button type="button" class="btn small" data-add="crew">+ Add crew member</button></div>
+    <details class="paste"><summary>Paste a whole crew list</summary><textarea id="pastecrew" placeholder="Stage Manager, Ali Lane, 2027"></textarea><div class="addbar"><button type="button" class="btn small" id="dopaste2" data-target="crew">Add these to the crew</button></div></details>
+  </section>
+
+  <section class="card"><h2>Show notes</h2><p class="hint">Short bullet points: firsts, awards, memorable moments.</p>
+    <div class="rows" id="notes"></div><div class="addbar"><button type="button" class="btn small" data-add="notes">+ Add note</button></div>
+  </section>
+
+  <section class="card"><h2>Poster art</h2><p class="hint">Images are resized automatically when you upload them.</p>
+    <div class="posters">
+      <div class="pslot"><b>Version A · Poster</b><div class="hint" style="margin:2px 0 0">Tall, 5:8 is ideal (e.g. 1000 × 1600)</div><div class="pv" id="pv_a"></div><input type="file" accept="image/*" id="up_a"><div class="addbar"><button type="button" class="btn small danger" data-clear="a">Remove</button></div></div>
+      <div class="pslot"><b>Version B · Wide (home page)</b><div class="hint" style="margin:2px 0 0">Landscape 3:2 (e.g. 1800 × 1200)</div><div class="pv" id="pv_b"></div><input type="file" accept="image/*" id="up_b"><div class="addbar"><button type="button" class="btn small danger" data-clear="b">Remove</button></div></div>
+    </div>
+    <div class="colors" style="margin-top:16px">
+      <div><label class="f" for="color">Card color</label><input id="color" type="color" value="${esc(s.color || "#123a6b")}"></div>
+      <div><label class="f" for="text_color">Card text</label><input id="text_color" type="color" value="${esc(s.text_color || "#ffffff")}"></div>
+      <div><label class="f" for="poster_bg">Poster background</label><input id="poster_bg" type="color" value="${esc(s.poster_bg || "#000000")}"></div>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--mute)"><input type="checkbox" id="poster_fit" ${s.poster_fit === "contain" ? "checked" : ""}> Show the whole poster (fill the edges with the background color)</label>
+    </div>
+    <p class="hint" style="margin-top:10px">Card colors are used for the title card when there's no poster yet.</p>
+  </section>
+
+  <section class="card"><h2>Production photos</h2><p class="hint">Add several at once. Drag or use the arrows to reorder.</p>
+    <div class="imgs" id="photos"></div>
+    <div class="addbar"><label class="btn small" for="up_p">+ Add photos</label><input type="file" accept="image/*" multiple id="up_p" class="hidden"></div>
+  </section>
+
+  <section class="card" id="checks"></section>
+
+  <div class="savebar"><span class="state" id="state">No changes</span>
+    <div class="addbar" style="margin:0">${id && role === "sponsor" ? `<button type="button" class="btn danger" id="del">Delete show</button>` : ""}<a class="btn" href="#">Cancel</a><button type="submit" class="btn primary" id="save">Save</button></div></div>
+  </form>`;
+
+  /* ---- repeatable rows ---- */
+  const L = {
+    team: { cls: "two", fields: [["label","Role (e.g. Directed by)"],["name","Name"]], items: (s.team || []).map(([label, name]) => ({ label, name })) },
+    credits: { cls: "two", fields: [["label","Credit (e.g. Book)"],["name","Name"]], items: (s.credits || []).map(([label, name]) => ({ label, name })) },
+    cast: { cls: "", fields: [["role","Role"],["name","Name"],["class_year","Class year"]], bio: true, items: cast.map(p => ({ role: p.role, name: p.name, class_year: p.class_year || "", bio: p.bio || "" })) },
+    crew: { cls: "", fields: [["role","Job"],["name","Name"],["class_year","Class year"]], items: crew.map(p => ({ role: p.role, name: p.name, class_year: p.class_year || "" })) },
+    notes: { cls: "one", fields: [["body","Note"]], items: notes.map(n => ({ body: n.body })) },
+  };
+  let poster = { a: s.poster_url || "", b: s.poster_wide_url || "" };
+  let pics = photos.map(p => ({ url: p.url, caption: p.caption || "" }));
+  const touch = () => { dirty = true; const st = document.getElementById("state"); st.textContent = "Unsaved changes"; st.classList.add("dirty"); runChecks(); };
+
+  function drawRows(key){
+    const conf = L[key], box = document.getElementById(key);
+    box.innerHTML = conf.items.map((it, i) => `<div class="row ${conf.cls}" draggable="true" data-i="${i}">
+      <span class="handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
+      ${conf.fields.map(([f, ph]) => `<input type="text" data-f="${f}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" value="${esc(it[f])}">`).join("")}
+      <span class="rowbtns"><button type="button" data-mv="-1" aria-label="Move up">↑</button><button type="button" data-mv="1" aria-label="Move down">↓</button>${conf.bio ? `<button type="button" data-bio aria-label="Program bio" title="Program bio">✎</button>` : ""}<button type="button" data-rm aria-label="Remove">×</button></span>
+      ${conf.bio ? `<div class="bio${it.bio ? "" : " hidden"}"><textarea data-f="bio" placeholder="Program bio (only appears in the show's program)">${esc(it.bio)}</textarea></div>` : ""}
+    </div>`).join("") || `<p class="hint" style="margin:0">None yet.</p>`;
+    box.querySelectorAll(".row").forEach(row => {
+      const i = +row.dataset.i;
+      row.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => { conf.items[i][inp.dataset.f] = inp.value; touch(); });
+      row.querySelector("[data-rm]").onclick = () => { conf.items.splice(i, 1); drawRows(key); touch(); };
+      row.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { const j = i + +b.dataset.mv; if (j < 0 || j >= conf.items.length) return; [conf.items[i], conf.items[j]] = [conf.items[j], conf.items[i]]; drawRows(key); touch(); });
+      const bb = row.querySelector("[data-bio]"); if (bb) bb.onclick = () => row.querySelector(".bio").classList.toggle("hidden");
+      // drag and drop (desktop)
+      row.addEventListener("dragstart", e => { if (!e.target.classList?.contains("row")) return; row.classList.add("dragging"); e.dataTransfer.setData("text/plain", i); e.dataTransfer.effectAllowed = "move"; });
+      row.addEventListener("dragend", () => row.classList.remove("dragging"));
+      row.addEventListener("dragover", e => { e.preventDefault(); row.classList.add("over"); });
+      row.addEventListener("dragleave", () => row.classList.remove("over"));
+      row.addEventListener("drop", e => { e.preventDefault(); row.classList.remove("over"); const from = +e.dataTransfer.getData("text/plain"); if (isNaN(from) || from === i) return; const [m] = conf.items.splice(from, 1); conf.items.splice(i, 0, m); drawRows(key); touch(); });
+      row.querySelectorAll("input,textarea").forEach(inp => { inp.addEventListener("focus", () => row.draggable = false); inp.addEventListener("blur", () => row.draggable = true); });
+    });
+  }
+  Object.keys(L).forEach(drawRows);
+  app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const k = b.dataset.add; L[k].items.push(Object.fromEntries(L[k].fields.map(([f]) => [f, ""]))); drawRows(k); touch(); document.querySelector(`#${k} .row:last-child input`)?.focus(); });
+  const doPaste = (btn, ta) => btn.onclick = () => {
+    const k = btn.dataset.target, lines = ta.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    lines.forEach(l => { const parts = (l.includes("\t") ? l.split("\t") : l.split(/\s*[,|]\s*|\s+[—–]\s+/)).map(x => x.trim()); L[k].items.push({ role: parts[0] || "", name: parts[1] || "", class_year: parts[2] || "", bio: "" }); });
+    ta.value = ""; drawRows(k); touch();
+  };
+  doPaste(document.getElementById("dopaste"), document.getElementById("pastecast"));
+  doPaste(document.getElementById("dopaste2"), document.getElementById("pastecrew"));
+
+  /* ---- posters and photos ---- */
+  const drawPoster = k => { const pv = document.getElementById("pv_" + k); pv.style.backgroundImage = poster[k] ? `url('${imgUrl(poster[k])}')` : ""; pv.textContent = poster[k] ? "" : "No image yet"; };
+  drawPoster("a"); drawPoster("b");
+  const slugNow = () => document.getElementById("slug").value || makeSlug();
+  ["a", "b"].forEach(k => {
+    document.getElementById("up_" + k).onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const pv = document.getElementById("pv_" + k); pv.textContent = "Uploading…"; pv.style.backgroundImage = "";
+      try { poster[k] = await uploadImage(f, `shows/${slugNow()}/poster-${k}`, k === "a" ? [1200, 1920] : [1800, 1200]); touch(); }
+      catch (err) { flash("Upload failed: " + err.message, "err"); }
+      drawPoster(k); e.target.value = "";
+    };
+  });
+  app.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { poster[b.dataset.clear] = ""; drawPoster(b.dataset.clear); touch(); });
+  function drawPhotos(){
+    const box = document.getElementById("photos");
+    box.innerHTML = pics.map((p, i) => `<div class="imgbox" draggable="true" data-i="${i}"><img src="${esc(imgUrl(p.url))}" alt=""><input type="text" data-cap placeholder="Caption (optional)" value="${esc(p.caption)}"><div class="rowbtns"><span><button type="button" data-mv="-1" aria-label="Move left">←</button> <button type="button" data-mv="1" aria-label="Move right">→</button></span><button type="button" data-rm aria-label="Remove photo">×</button></div></div>`).join("") || `<p class="hint" style="margin:0">No photos yet. Until there are some, the site shows sample photos.</p>`;
+    box.querySelectorAll(".imgbox").forEach(el => {
+      const i = +el.dataset.i;
+      el.querySelector("[data-cap]").oninput = e => { pics[i].caption = e.target.value; touch(); };
+      el.querySelector("[data-rm]").onclick = () => { pics.splice(i, 1); drawPhotos(); touch(); };
+      el.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => { const j = i + +b.dataset.mv; if (j < 0 || j >= pics.length) return; [pics[i], pics[j]] = [pics[j], pics[i]]; drawPhotos(); touch(); });
+      el.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", i));
+      el.addEventListener("dragover", e => e.preventDefault());
+      el.addEventListener("drop", e => { e.preventDefault(); const from = +e.dataTransfer.getData("text/plain"); if (isNaN(from) || from === i) return; const [m] = pics.splice(from, 1); pics.splice(i, 0, m); drawPhotos(); touch(); });
+    });
+  }
+  drawPhotos();
+  document.getElementById("up_p").onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    flash(`Uploading ${files.length} photo${files.length > 1 ? "s" : ""}…`, "info");
+    for (const f of files) { try { pics.push({ url: await uploadImage(f, `shows/${slugNow()}/photo`, [1800, 1800]), caption: "" }); drawPhotos(); touch(); } catch (err) { flash("Upload failed: " + err.message, "err"); } }
+    flash("Photos added. Remember to save.", "ok"); e.target.value = "";
+  };
+
+  /* ---- field changes ---- */
+  const form = document.getElementById("ef");
+  form.addEventListener("input", e => { if (e.target.id && !e.target.closest(".row") && !e.target.closest(".imgbox")) touch(); });
+  const titleEl = document.getElementById("title");
+  function makeSlug(){
+    const t = titleEl.value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const y = (document.getElementById("start_date").value || "").slice(0, 4) || (document.getElementById("season").value.match(/\d{4}/) || [""])[0];
+    return [t, y].filter(Boolean).join("-");
+  }
+  if (!id) ["title", "start_date", "season"].forEach(f => document.getElementById(f).addEventListener("input", () => document.getElementById("slug").value = makeSlug()));
+  ["start_date", "end_date"].forEach(f => document.getElementById(f).addEventListener("change", () => { const dt = document.getElementById("dates_text"); if (!dt.value || dt.dataset.auto) { dt.value = rangeText(document.getElementById("start_date").value, document.getElementById("end_date").value); dt.dataset.auto = "1"; } }));
+
+  function runChecks(){
+    const v = f => document.getElementById(f).value;
+    const issues = [];
+    if (!v("title").trim()) issues.push("Add a title.");
+    if (!/^\d{4}–\d{2}$/.test(v("season").trim())) issues.push("Season should look like 2026–27.");
+    if (v("start_date") && v("end_date") && v("end_date") < v("start_date")) issues.push("Closing night is before opening night.");
+    if (v("tickets_open") && v("start_date") && v("tickets_open") > v("start_date")) issues.push("Tickets go on sale after opening night.");
+    if (v("tickets_open") && !v("tickets_url")) issues.push("Tickets have an on-sale date but no ticket link.");
+    if (!poster.a) issues.push("No poster yet. The site will show a title card instead.");
+    if (L.cast.items.some(p => !p.name.trim())) issues.push("A cast row is missing a name.");
+    if (!v("synopsis").trim()) issues.push("No synopsis yet.");
+    document.getElementById("checks").innerHTML = `<h2>Check before saving</h2>${issues.length ? `<ul class="check">${issues.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : `<p class="hint" style="margin:6px 0 0">Everything looks good.</p>`}`;
+  }
+  runChecks();
+
+  /* ---- save ---- */
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const v = f => document.getElementById(f).value.trim() || null;
+    const sid = id || v("slug") || makeSlug();
+    if (!v("title") || !v("season")) return flash("Title and season are required.", "err");
+    if (!/^[a-z0-9-]+$/.test(sid)) return flash("The web address can only use lowercase letters, numbers and dashes.", "err");
+    const btn = document.getElementById("save"); btn.disabled = true; btn.textContent = "Saving…";
+    const row = {
+      id: sid, title: v("title"), subtitle: v("subtitle"), season: v("season"), kind: document.getElementById("kind").value, venue: v("venue"), synopsis: v("synopsis"),
+      start_date: v("start_date"), end_date: v("end_date"), dates_text: v("dates_text"), announced_on: v("announced_on"), cast_on: v("cast_on"), tickets_open: v("tickets_open"), tickets_url: v("tickets_url"),
+      team: L.team.items.filter(t => t.label || t.name).map(t => [t.label.trim(), t.name.trim()]), credits: L.credits.items.filter(t => t.label || t.name).map(t => [t.label.trim(), t.name.trim()]),
+      poster_url: poster.a || null, poster_wide_url: poster.b || null, color: document.getElementById("color").value, text_color: document.getElementById("text_color").value,
+      poster_bg: document.getElementById("poster_fit").checked ? document.getElementById("poster_bg").value : null, poster_fit: document.getElementById("poster_fit").checked ? "contain" : null,
+      sample_cast: document.getElementById("sample_cast").checked,
+    };
+    try {
+      const r1 = id ? await sb.from("shows").update(row).eq("id", id) : await sb.from("shows").insert(row);
+      if (r1.error) throw r1.error;
+      const peopleRows = [...L.cast.items.filter(p => p.name || p.role).map((p, i) => ({ show_id: sid, section: "cast", role: p.role.trim(), name: p.name.trim(), class_year: p.class_year.trim() || null, bio: (p.bio || "").trim() || null, position: i })),
+                          ...L.crew.items.filter(p => p.name || p.role).map((p, i) => ({ show_id: sid, section: "crew", role: p.role.trim(), name: p.name.trim(), class_year: p.class_year.trim() || null, position: i }))];
+      const noteRows = L.notes.items.filter(n => n.body.trim()).map((n, i) => ({ show_id: sid, body: n.body.trim(), position: i }));
+      const photoRows = pics.map((p, i) => ({ show_id: sid, url: p.url, caption: p.caption.trim() || null, position: i }));
+      for (const [t, rows] of [["show_people", peopleRows], ["show_notes", noteRows], ["show_photos", photoRows]]) {
+        const d = await sb.from(t).delete().eq("show_id", sid); if (d.error) throw d.error;
+        if (rows.length) { const ins = await sb.from(t).insert(rows); if (ins.error) throw ins.error; }
+      }
+      dirty = false;
+      if (!id) { location.hash = "edit/" + encodeURIComponent(sid); return; }
+      const st = document.getElementById("state"); st.textContent = "Saved " + new Date().toLocaleTimeString() + (role === "sponsor" ? " · Publish from the show list to update the site" : " · The sponsor will publish it"); st.classList.remove("dirty");
+      flash("Saved.", "ok");
+    } catch (err) { flash("Couldn't save: " + err.message, "err"); }
+    btn.disabled = false; btn.textContent = "Save";
+  };
+  const del = document.getElementById("del");
+  if (del) del.onclick = async () => {
+    if (!confirm(`Delete “${s.title}” and its cast, notes and photos? This can't be undone.`)) return;
+    const { error } = await sb.from("shows").delete().eq("id", id);
+    if (error) return flash(error.message, "err");
+    dirty = false; location.hash = "";
+  };
+}
+function flash(t, k){ const m = document.getElementById("emsg") || document.getElementById("pmsg"); if (m) { m.innerHTML = `<div class="msg ${k}">${esc(t)}</div>`; if (k !== "info") m.scrollIntoView({ block: "nearest" }); } }
+function guessSeason(){ const d = new Date(), y = d.getMonth() >= 5 ? d.getFullYear() : d.getFullYear() - 1; return `${y}–${String(y + 1).slice(2)}`; }
+function rangeText(a, b){
+  if (!a) return "";
+  const o = { month: "long", day: "numeric" }, da = new Date(a + "T12:00"), db = b ? new Date(b + "T12:00") : da;
+  if (+da === +db) return da.toLocaleDateString("en-US", { ...o, year: "numeric" });
+  if (da.getMonth() === db.getMonth()) return `${da.toLocaleDateString("en-US", { month: "long" })} ${da.getDate()}–${db.getDate()}, ${db.getFullYear()}`;
+  return `${da.toLocaleDateString("en-US", o)} – ${db.toLocaleDateString("en-US", o)}, ${db.getFullYear()}`;
+}
+
+/* ---------------- images: resize in the browser, then upload ---------------- */
+async function uploadImage(file, base, [maxW, maxH]){
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, maxW / bmp.width, maxH / bmp.height);
+  const c = document.createElement("canvas"); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+  const path = `${base}-${Date.now().toString(36)}.jpg`;
+  const { error } = await sb.storage.from("media").upload(path, blob, { contentType: "image/jpeg", upsert: false });
+  if (error) throw error;
+  return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+}
+
+/* ---------------- publish: write a snapshot the public site reads ---------------- */
+async function publish(){
+  const b = document.getElementById("pub"); b.disabled = true; b.textContent = "Publishing…";
+  try {
+    const all = async t => { const r = await sb.from(t).select("*").order("position").range(0, 9999); if (r.error) throw r.error; return r.data; };
+    const [{ data: shows, error }, people, notes, photos] = await Promise.all([sb.from("shows").select("*"), all("show_people"), all("show_notes"), all("show_photos")]);
+    if (error) throw error;
+    const by = (rows, id) => rows.filter(r => r.show_id === id);
+    const out = shows.map(s => {
+      const pp = by(people, s.id), cast = pp.filter(p => p.section === "cast"), bios = cast.filter(p => p.bio).map(p => ({ name: p.name, bio: p.bio }));
+      const o = { id: s.id, title: s.title, sub: s.subtitle, season: s.season, kind: s.kind, dates: s.dates_text || "", start: s.start_date, end: s.end_date,
+        announced: s.announced_on, castOn: s.cast_on, ticketsOpen: s.tickets_open, tickets: s.tickets_url, venue: s.venue, synopsis: s.synopsis,
+        poster: s.poster_url, posterWide: s.poster_wide_url, posterFit: s.poster_fit, posterBg: s.poster_bg, c: s.color, t: s.text_color,
+        credits: s.credits, team: s.team, extras: s.extras, seniors: s.seniors,
+        program: s.program ? { ...s.program, bios } : null, est: s.est || null, tba: s.tba || null, term: s.term, castSample: s.sample_cast || null,
+        cast: cast.map(p => [p.role, p.name, p.class_year].filter((x, i) => i < 2 || x)), crew: pp.filter(p => p.section === "crew").map(p => [p.role, p.name, p.class_year].filter((x, i) => i < 2 || x)),
+        notes: by(notes, s.id).map(n => n.body), photos: by(photos, s.id).map(p => ({ src: p.url, caption: p.caption || "" })) };
+      Object.keys(o).forEach(k => (o[k] === null || o[k] === undefined) && delete o[k]);
+      return o;
+    });
+    const body = new Blob([JSON.stringify({ publishedAt: new Date().toISOString(), shows: out })], { type: "application/json" });
+    const up = await sb.storage.from("media").upload("site/shows.json", body, { contentType: "application/json", upsert: true, cacheControl: "60" });
+    if (up.error) throw up.error;
+    await sb.from("publishes").insert({ published_by: me.id, show_count: out.length });
+    await listView();
+    flash(`Published ${out.length} shows. The site will show the changes within a minute.`, "ok");
+  } catch (err) { flash("Publish failed: " + err.message, "err"); b.disabled = false; b.textContent = "Publish to site"; }
+}
+
+boot();
+</script>
+</body>
+</html>
